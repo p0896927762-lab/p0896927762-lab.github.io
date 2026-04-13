@@ -1,318 +1,244 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Exam Result</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
-      rel="stylesheet"
-    />
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
-      
-      body {
-        font-family: 'Roboto', sans-serif;
-      }
-      
-      .gradient-bg {
-        background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
-      }
-      
-      .card {
-        transition: all 0.3s ease;
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-      }
-      
-      .card:hover {
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        transform: translateY(-2px);
-      }
-      
-      .captcha-box {
-        background: linear-gradient(45deg, #f9fafb 25%, #f3f4f6 25%, #f3f4f6 50%, #f9fafb 50%, #f9fafb 75%, #f3f4f6 75%, #f3f4f6);
-        background-size: 10px 10px;
-      }
-      
-      .submit-btn {
-        background: linear-gradient(to right, #4f46e5, #3b82f6);
-        transition: all 0.3s ease;
-      }
-      
-      .submit-btn:hover {
-        background: linear-gradient(to right, #4338ca, #2563eb);
-        transform: translateY(-1px);
-      }
-      
-      .result-header {
-        background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
-      }
-      
-      .result-table th {
-        background-color: #f3f4f6;
-      }
-      
-      .result-table tr:nth-child(even) {
-        background-color: #f9fafb;
-      }
-      
-      .result-table tr:hover {
-        background-color: #f3f4f6;
-      }
-      
-      /* Print styles to ensure everything fits on one page */
-      @media print {
-        body {
-          margin: 0;
-          padding: 0;
-          font-size: 11px;
-        }
-        
-        .no-print {
-          display: none !important;
-        }
-        
-        #resultSection {
-          display: block !important;
-          margin: 0 !important;
-          padding: 0.5cm !important;
-          width: 100% !important;
-          max-width: none !important;
-        }
-        
-        table {
-          page-break-inside: avoid;
-          font-size: 10px;
-        }
-        
-        th, td {
-          padding: 2px !important;
-        }
-        
-        .print-small-text {
-          font-size: 10px !important;
-        }
-        
-        .print-compact {
-          margin: 0 !important;
-          padding: 2px !important;
-        }
-      }
-    </style>
-  </head>
-  <body class="bg-gray-50 min-h-screen flex flex-col items-center justify-start pt-8 pb-8">
-    <div class="w-full max-w-6xl">
-      <!-- Page Header -->
-      <!-- <div class="w-full text-center mb-8 no-print">
-        <h1 class="text-4xl font-bold text-indigo-700">Rameez Scripts Online Result</h1>
-        <p class="text-gray-600">EXAM RESULT PORTAL – 2025</p>
-        <div class="w-24 h-1 bg-indigo-500 mx-auto mt-3"></div>
-      </div> -->
-      
-      <!-- Search Section -->
-      <!-- <div id="searchSection" class="w-full max-w-md mx-auto card bg-white p-8 rounded-xl shadow-lg text-center no-print"> -->
-        
-        
-        
-        
-       
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" integrity="sha512-dTfge/zgoMYpP7QbHy4gWMEGsbsdZeCXz7irItjcC3sPUFtf0kuFbDz/ixG7ArTxmDjLXDmezHubeNikyKGVyQ==" crossorigin="anonymous">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js" integrity="sha512-K1qjQ+NcF2TYO/eI3M6v8EiNYZfA95pQumfvcVrTHtwQVDG+aHRqLi/ETn2uB+1JqwYqVG3LIvdm9lj6imS/pQ==" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+    <script type="text/javascript" src="js/bootstrap-filestyle.min.js"> </script>
 
-        
- 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ส่งใบอนุโมทนาบัตร online </title>
+    
+<style>
+.inputstl { 
+    padding: 9px; 
+    border: solid 1px #173955; 
+    outline: 0; 
+    background: -webkit-gradient(linear, left top, left 25, from(#FFFFFF), color-stop(4%, #AACCE8), to(#FFFFFF)); 
+    background: -moz-linear-gradient(top, #FFFFFF, #AACCE8 1px, #FFFFFF 25px); 
+    box-shadow: rgba(0,0,0, 0.1) 0px 0px 8px; 
+    -moz-box-shadow: rgba(0,0,0, 0.1) 0px 0px 8px; 
+    -webkit-box-shadow: rgba(0,0,0, 0.1) 0px 0px 8px; 
 
-      <!-- Result Section (Initially Hidden) -->
-      <div id="resultSection" class="w-full max-w-4xl mx-auto mt-8 bg-white rounded-xl shadow-lg p-6 ">
-        <!-- Result Header -->
-        <div class="flex flex-col md:flex-row justify-between items-center result-header rounded-t-xl p-4 print-compact">
-          <div class="flex items-center mb-4 md:mb-0">
-            <!-- School Logo -->
-            <div class="h-16 w-16 bg-indigo-800 text-white rounded-full flex items-center justify-center text-xl">
-              <i class="fas fa-university"></i>
-            </div>
-            <div class="ml-3">
-              <h1 class="text-xl font-bold text-gray-800">Rameez Scripts Online Result</h1>
-              <p class="text-sm text-gray-600">(Mohammad Rameez Imdad)</p>
-            </div>
-          </div>
-          <div>
-            <h2 class="text-lg font-bold bg-indigo-100 text-indigo-800 py-1 px-4 rounded-full">EXAM RESULT – 2025</h2>
-          </div>
-        </div>
-        
-        <div class="bg-gradient-to-r from-indigo-500 to-blue-500 h-1 mb-4 print-compact"></div>
-        
-        <div class="text-center mb-3 print-compact">
-          <p id="rollError" class="text-red-600 font-bold"></p>
-        </div>
-        
-        <div class="border border-gray-200 overflow-hidden rounded-xl">
-          <!-- Student Details Section -->
-          <div class="bg-indigo-50 p-4 border-b border-gray-200">
-            <div class="text-center mb-3">
-              <h3 class="font-bold text-indigo-800">STUDENT INFORMATION</h3>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 print-small-text">
-              <div class="flex items-center">
-                <span class="font-bold text-gray-700 min-w-28">Roll No:</span>
-                <span id="rollNoDisplay" class="ml-2 text-gray-800"></span>
-              </div>
-              <div class="flex items-center">
-                <span class="font-bold text-gray-700 min-w-28">Student's Name:</span>
-                <span id="studentNameDisplay" class="ml-2 text-gray-800"></span>
-              </div>
-              <div class="flex items-center">
-                <span class="font-bold text-gray-700 min-w-28">Mother's Name:</span>
-                <span id="motherNameDisplay" class="ml-2 text-gray-800"></span>
-              </div>
-              <div class="flex items-center">
-                <span class="font-bold text-gray-700 min-w-28">Father's Name:</span>
-                <span id="fatherNameDisplay" class="ml-2 text-gray-800"></span>
-              </div>
-              <div class="flex items-center">
-                <span class="font-bold text-gray-700 min-w-28">Registration No:</span>
-                <span id="regNoDisplay" class="ml-2 text-gray-800"></span>
-              </div>
-              <div class="flex items-center">
-                <span class="font-bold text-gray-700 min-w-28">ID Card No:</span>
-                <span id="idCardDisplay" class="ml-2 text-gray-800"></span>
-              </div>
-              <div class="flex items-center md:col-span-2">
-                <span class="font-bold text-gray-700 min-w-28">Aadhar Card No:</span>
-                <span id="aadharDisplay" class="ml-2 text-gray-800"></span>
-              </div>
-            </div>
-          </div>
+    } 
+    
+    #myProgress {
+        	width: 100%;
+        	max-width: 700px;
+        	background: #ddd;
+        }
+    #myBar {
+        	width: 0%;
+        	height: 50px;
+        	line-height: 50px;
+        	background: #0088FF;
+        	text-align: center;
+        	color: #fff;
+        }
+   
+</style>
 
-          <!-- Marks Table -->
-          <div class="overflow-x-auto">
-            <table class="w-full border-collapse result-table">
-              <thead>
-                <tr class="bg-indigo-100">
-                  <th class="border border-gray-300 p-3 text-left text-indigo-800">Subject Name</th>
-                  <th class="border border-gray-300 p-3 text-center text-indigo-800">Theory</th>
-                  <th class="border border-gray-300 p-3 text-center text-indigo-800">Practical</th>
-                  <th class="border border-gray-300 p-3 text-center text-indigo-800">Other Activity</th>
-                  <th class="border border-gray-300 p-3 text-center text-indigo-800">Total</th>
-                  <th class="border border-gray-300 p-3 text-center text-indigo-800">Remarks</th>
-                </tr>
-              </thead>
-              <tbody>
-                <!-- ENGLISH -->
-                <tr>
-                  <td class="border border-gray-300 p-3 font-medium">ENGLISH</td>
-                  <td class="border border-gray-300 p-3 text-center" id="engTheoryDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="engPracDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="engOtherDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center font-medium" id="engTotalDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="engRemarkDisplay"></td>
-                </tr>
-                <!-- HINDI -->
-                <tr>
-                  <td class="border border-gray-300 p-3 font-medium">HINDI</td>
-                  <td class="border border-gray-300 p-3 text-center" id="hinTheoryDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="hinPracDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="hinOtherDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center font-medium" id="hinTotalDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="hinRemarkDisplay"></td>
-                </tr>
-                <!-- INFORMATION TECHNOLOGY -->
-                <tr>
-                  <td class="border border-gray-300 p-3 font-medium">INFORMATION TECHNOLOGY</td>
-                  <td class="border border-gray-300 p-3 text-center" id="itTheoryDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="itPracDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="itOtherDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center font-medium" id="itTotalDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="itRemarkDisplay"></td>
-                </tr>
-                <!-- MATHEMATICS -->
-                <tr>
-                  <td class="border border-gray-300 p-3 font-medium">MATHEMATICS</td>
-                  <td class="border border-gray-300 p-3 text-center" id="mathTheoryDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="mathPracDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="mathOtherDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center font-medium" id="mathTotalDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="mathRemarkDisplay"></td>
-                </tr>
-                <!-- SCIENCE -->
-                <tr>
-                  <td class="border border-gray-300 p-3 font-medium">SCIENCE</td>
-                  <td class="border border-gray-300 p-3 text-center" id="sciTheoryDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="sciPracDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="sciOtherDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center font-medium" id="sciTotalDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="sciRemarkDisplay"></td>
-                </tr>
-                <!-- SOCIAL SCIENCE -->
-                <tr>
-                  <td class="border border-gray-300 p-3 font-medium">SOCIAL SCIENCE</td>
-                  <td class="border border-gray-300 p-3 text-center" id="sstTheoryDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="sstPracDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="sstOtherDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center font-medium" id="sstTotalDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center" id="sstRemarkDisplay"></td>
-                </tr>
-                <!-- REMAINING OTHER ACTIVITY MARKS -->
-                <tr class="bg-gray-50">
-                  <td class="border border-gray-300 p-3 font-medium">REMAINING OTHER ACTIVITY MARKS</td>
-                  <td class="border border-gray-300 p-3 text-center">-</td>
-                  <td class="border border-gray-300 p-3 text-center">-</td>
-                  <td class="border border-gray-300 p-3 text-center">-</td>
-                  <td class="border border-gray-300 p-3 text-center">-</td>
-                  <td class="border border-gray-300 p-3 text-center">-</td>
-                </tr>
-                <!-- GRAND TOTAL -->
-                <tr class="bg-indigo-50">
-                  <td class="border border-gray-300 p-3 font-bold text-indigo-800">GRAND TOTAL</td>
-                  <td class="border border-gray-300 p-3 text-center">-</td>
-                  <td class="border border-gray-300 p-3 text-center">-</td>
-                  <td class="border border-gray-300 p-3 text-center">-</td>
-                  <td class="border border-gray-300 p-3 text-center font-bold text-indigo-800" id="grandTotalDisplay"></td>
-                  <td class="border border-gray-300 p-3 text-center">-</td>
-                </tr>
-                <!-- RESULT -->
-                <tr class="bg-indigo-100">
-                  <td class="border border-gray-300 p-3 font-bold text-indigo-900">RESULT</td>
-                  <td class="border border-gray-300 p-3 text-center" colspan="4">-</td>
-                  <td class="border border-gray-300 p-3 text-center font-bold" id="resultDivisionDisplay"></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        
-        <!-- Button Section -->
-        <!-- <div class="flex flex-col sm:flex-row justify-between mt-6 space-y-4 sm:space-y-0 no-print"> -->
-          <!-- <button 
-            class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg transition duration-300 flex items-center justify-center" 
-            onclick="backToSearch()"
-          >
-            <i class="fas fa-arrow-left mr-2"></i>Back to Search
-          </button> -->
-          <!-- <div class="flex space-x-3">
-            <button 
-              class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition duration-300 flex items-center justify-center" 
-              onclick="window.print()"
-            >
-              <i class="fas fa-print mr-2"></i>Print Result
-            </button>
-          </div> -->
-        <!-- </div> -->
-        
-        <!-- Print-only footer -->
-        <!-- <div class="hidden print:block mt-6 text-center print-small-text">
-          <div class="w-full h-px bg-gray-300 mb-3"></div>
-          <p class="text-gray-600">This is a computer-generated result. No signature required.</p>
-          <p class="text-gray-600">Rameez Scripts Online Result © 2025 - All Rights Reserved</p>
-        </div> -->
-      </div>
-      
-      <!-- Footer -->
-      <div class="w-full text-center mt-12 no-print">
-        <p class="text-sm text-gray-500">© 2025 Rameez Scripts Online Result. All Rights Reserved.</p>
-      </div>
-    </div>
+</head>
+
+<body>
 
     
-  </body>
+<div class="container">
+
+<h1>Form Baimo</h1>
+    <form class="form-horizontal"  autocomplete="off"  id="hello_sheet" method="post" >
+        
+      <div class="form-group">
+        <label for="name1" class="col-sm-2 control-label">process1:</label>
+        <div class="col-sm-4">
+                            <div id="myProgress">
+    		                <div id="myBar">
+
+        </div>
+      </div>
+      
+      <!--<div class="form-group">-->
+      <!--  <label for="name1" class="col-sm-2 control-label">process2:</label>-->
+      <!--  <div class="col-sm-4">-->
+      <!--      <input  type="text" name="userIdkkk" id="userIdkkk"   class="form-control inputstl">-->
+      <!--  </div>-->
+      <!--</div>-->
+
+        
+      <div class="form-group">
+        <label class="col-sm-2 control-label" for="NumberBaimo">ชื่อบางส่วนในใบอนุโมทนาบัตร</label>
+        <div class="col-sm-4">
+          <input type="text" class="form-control inputstl" id="NameBaimo" name="NameBaimo" placeholder="ชื่อในใบโม" required/>
+        </div>
+      </div>
+      
+      
+      <div class="form-group">
+        <label class="col-sm-2 control-label" for="bimodate">วันที่ในใบอนุโมทนาบัตร</label>
+        <div class="col-sm-4">
+          <input type="date" id="bimodate" name="bimodate" class="form-control inputstl"  placeholder="่วันที่ในใบโม"  required />
+        </div>
+      </div>
+      
+      
+      <div class="form-group">
+        <label  class="col-sm-2 control-label" for="MonBaimo">จำนวนเงิน</label>
+        <div class="col-sm-4">
+          <input  pattern="[0-9.]+" type="number" name="MonBaimo" id="MonBaimo"  class="form-control inputstl"  placeholder="จำนวนเงินในใบโม" onkeypress="return onlyNumberKey(event)"  required/>
+        </div>
+      </div>            
+
+      <div class="form-group">
+        <label  class="col-sm-2 control-label" for="uploadfile">เลือกไฟล์ใบโมที่จะส่ง</label>
+        <div class="col-sm-4">
+          <input type="file" class="inputstl"  name="uploadfile" id="uploadfile"   required/>
+        </div>
+      </div>
+      
+
+      
+      <div class="form-group">
+            <input type="hidden"   id="userId"  name="userId" >
+            <input type="hidden"   id="pictureUrl" name="pictureUrl"  >
+            <input type="hidden"  id="statusMessage" name="statusMessage"  >
+            <input type="hidden"   id="displayName" name="displayName"  >
+            <input type="hidden" name="filename" id="filename" >
+     </div>   
+
+      <div class="form-group">
+        <div class="col-sm-offset-2 col-sm-4">
+          <button type="submit" id="submit" class="btn btn-lg btn-block btn-primary">กดส่งใบโม</button>
+        </div>
+      </div>
+      
+    </form>
+   </div> 
+   
+       <script src="https://static.line-scdn.net/liff/edge/versions/2.3.0/sdk.js"></script>
+    <script>
+      function runApp() {
+        liff.getProfile().then(profile => {
+          document.getElementById("pictureUrl").value = profile.pictureUrl;
+          document.getElementById("userId").value = profile.userId;
+          document.getElementById("displayName").value =  profile.displayName;
+          document.getElementById("statusMessage").value = profile.statusMessage;
+         // document.getElementById("pictureUrlShow").src = profile.pictureUrl ;
+          document.getElementById("filename").value = randomString(18);
+        const h1 = document.querySelector("h1")
+        h1.innerText = profile.displayName;
+        
+        
+        }).catch(err => console.error(err));
+      }
+     // 1657326340-z6xaXyg3
+     //1657318410-qRrZvJ7y
+      liff.init({ liffId: "1657326340-pmR2lAvL", withLoginOnExternalBrowser: true }, () => {
+        if (liff.isLoggedIn()) {
+          runApp()
+        } else {
+          liff.login();
+        }
+      }, err => console.error(err.code, error.message));
+    </script>
+
+   
+   
+   	<script type='text/javascript'>
+        function randomString(length) {
+            var chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXTZabcdefghiklmnopqrstuvwxyz'.split('');
+        
+            if (! length) {
+                length = Math.floor(Math.random() * chars.length);
+            }
+        
+            var str = '';
+            for (var i = 0; i < length; i++) {
+                str += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return str;
+        }
+
+   </script>   
+   
+<script>
+			$('#uploadfile').filestyle({
+				buttonName : 'btn-primary',
+                buttonText : ' Upload an Image',
+                iconName : 'glyphicon glyphicon-upload'
+			});
+</script>  
+
+<script>
+
+     const form = document.querySelector('#hello_sheet')
+     const btn = document.querySelector('#submit')
+form.addEventListener('submit', e => {
+  e.preventDefault();
+   btn.disabled = true
+   btn.innerHTML = "Loading..."
+
+  const file = form.uploadfile.files[0];
+  const fr = new FileReader();
+  fr.readAsArrayBuffer(file);
+  fr.onload = f => {
+    
+    const url = "https://script.google.com/macros/s/AKfycbyqySkT02owuRX5O5gw-aUj2nYuKfJm_1flPjTJ5Td2zxNnGfoCJKYAKf3HbmQajU-qWQ/exec";  // <--- Please set the URL of Web Apps.
+    
+    const qs = new URLSearchParams({filename: form.filename.value, displayName : form.displayName.value, pictureUrl : form.pictureUrl.value, userId : form.userId.value, NameBaimo : form.NameBaimo.value, bimodate : form.bimodate.value,MonBaimo : form.MonBaimo.value, mimeType: file.type});
+    fetch(`${url}?${qs}`, {method: "POST", body: JSON.stringify([...new Int8Array(f.target.result)])})
+     .then(response => { 
+      //btn.disabled = false
+     // btn.innerHTML = "Submit"
+     //  alert('Success!', response)
+        run()
+        
+       })
+       
+    //.then(res => res.json())
+    //.then(e => console.log(e))  // <--- You can retrieve the returned value here.
+    //.catch(err => console.log(err));
+    //.then(response => run())
+   // liff.closeWindow();
+  }
+
+});
+
+</script>   
+
+ <script>
+		function run(){
+		   const myBar = document.getElementById('myBar');
+			var width = 0;
+			var timeInt = setInterval(frame, 30);
+
+			function frame(){
+				if (width >= 100) {
+					clearInterval(timeInt);
+					liff.closeWindow();
+				}else {
+					width++;
+					myBar.style.width = width + '%';
+					myBar.innerHTML = width + '%';
+				}
+			}
+	    }
+	</script>
+	
+    <script>
+        function onlyNumberKey(evt) {
+              
+            // Only ASCII character in that range allowed
+            var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+            if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+                return false;
+            return true;
+        }
+    </script>
+</body>
 </html>
+
+
+
+
+
